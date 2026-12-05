@@ -176,6 +176,24 @@ test("shows the reading time in the post header", async () => {
   assert.match(post, /<div class="article-reading-time">\s+1 min read\s+<\/div>/);
 });
 
+test("applies the header order and footer menu options", async () => {
+  const defaultHtml = await readFile(path.join(siteDir, "public/index.html"), "utf8");
+  const configured = await readFile(path.join(localSiteDir, "public/index.html"), "utf8");
+
+  assert.match(defaultHtml, /class="footer-right"/);
+  assert.match(configured, /<span class="title-author">Test Author<\/span>\s+<span class="title-site"> \/\/ /);
+  assert.doesNotMatch(configured, /class="footer-right"/);
+});
+
+test("can hide the logo and the profile picture", async () => {
+  const home = await readFile(path.join(localSiteDir, "public/index.html"), "utf8");
+  const profile = await readFile(path.join(localSiteDir, "public/about/index.html"), "utf8");
+
+  assert.doesNotMatch(home, /id="logo"/);
+  assert.match(profile, /class="profile-page"/);
+  assert.doesNotMatch(profile, /class="profile-avatar"/);
+});
+
 test("compiles every Catppuccin palette", async () => {
   const expectedBackgrounds = {
     frappe: "#303446",

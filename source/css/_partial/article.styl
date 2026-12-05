@@ -141,13 +141,13 @@ article
   .category-link
     underline(10px, $color-link)
 
-@media (min-width: 480px)
-  .article-reading-time,
-  .article-tag,
-  .article-category
-    display: inline
+// The post header details share a row at every width and wrap when needed
+.article-reading-time,
+.article-tag,
+.article-category
+  display: inline
 
-    &:before
-      content: "•"
-      // The body font draws the bullet as a square
-      font-family: sans-serif
+  &:before
+    content: "•"
+    // The body font draws the bullet as a square
+    font-family: sans-serif

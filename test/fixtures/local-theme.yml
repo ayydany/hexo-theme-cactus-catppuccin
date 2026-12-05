@@ -4,3 +4,16 @@ cdn:
 post:
   sidebar_position: left
   sidebar_open: false
+
+header:
+  author_first: true
+
+footer:
+  show_nav: false
+
+logo:
+  enabled: false
+
+profile_page:
+  avatar:
+    enabled: false

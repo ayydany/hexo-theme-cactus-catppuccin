@@ -76,6 +76,18 @@ post:
   sidebar_position: right
   sidebar_open: true
 
+# Customize the header title.
+# Options:
+#   - author_first: show "Author // site" instead of "site // Author".
+header:
+  author_first: false
+
+# Customize the footer.
+# Options:
+#   - show_nav: repeat the navigation menu in the footer.
+footer:
+  show_nav: true
+
 # Customize the copyright years
 # Note: if start_year/end_year not provided, will use current year.
 copyright:
@@ -157,6 +169,7 @@ profile_page:
   location: # optional location label
   intro: # rendered as Markdown above custom page content
   avatar:
+    enabled: true # set to false to hide the picture
     url: /images/avatar.jpg
     gravatar: false
     alt: # custom alternative text for the avatar image
