@@ -201,6 +201,58 @@
         margin-right: 2rem
         font-style: italic
 
+// Mirrors the sidebar for post.sidebar_position: left
+#header-post.sidebar-left
+  right: auto
+  left: 0
+  float: left
+
+  #menu-icon,
+  #menu-icon-tablet
+    float: left
+    margin-right: 15px
+    margin-left: 2rem
+
+  #top-icon-tablet
+    right: auto
+    left: 2rem
+    margin-right: 15px
+    margin-left: 0
+
+  #menu
+    margin-right: 0
+    margin-left: 2rem
+
+  #actions
+    float: left
+    margin-right: 0
+    margin-left: 2rem
+    text-align: left
+
+  #share
+    padding-right: 0
+    padding-left: 2rem
+    text-align: left
+
+  #toc
+    float: left
+    padding-right: 0
+    padding-left: 2rem
+    text-align: left
+    // Wrap long entries in the page margin so they don't cover the article
+    max-width: unquote('min(20em, max(12rem, calc((100vw - %s) / 2 - 1rem)))' % $page-width)
+
+@media screen and (min-width: 1199px)
+  #header-post.sidebar-left
+    #actions
+      ul
+        float: left
+
+      .info
+        float: right
+        margin-right: 0
+        margin-left: 2rem
+
 @media print 
   #header-post
     display: none

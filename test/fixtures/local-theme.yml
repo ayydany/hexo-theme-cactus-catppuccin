@@ -1,2 +1,5 @@
 cdn:
   enable: false
+
+post:
+  sidebar_position: left
