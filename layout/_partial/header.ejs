@@ -16,9 +16,16 @@
     <% } %>
   <% } %>
     <div id="title">
+      <% const siteName = config.title.replace(/\s*\/\/.*$/, ''); %>
+      <% const authorName = theme.profile_page.name || config.author || config.title; %>
       <h1 class="p-name">
-        <span class="title-site"><%= config.title.replace(/\s*\/\/.*$/, '') %></span>
-        <span class="title-author"> // <%= theme.profile_page.name || config.author || config.title %></span>
+        <% if (theme.header && theme.header.author_first) { %>
+          <span class="title-author"><%= authorName %></span>
+          <span class="title-site"> // <%= siteName %></span>
+        <% } else { %>
+          <span class="title-site"><%= siteName %></span>
+          <span class="title-author"> // <%= authorName %></span>
+        <% } %>
       </h1>
     </div>
   </a>

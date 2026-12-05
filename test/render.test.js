@@ -176,6 +176,15 @@ test("shows the reading time in the post header", async () => {
   assert.match(post, /<div class="article-reading-time">\s+1 min read\s+<\/div>/);
 });
 
+test("applies the header order and footer menu options", async () => {
+  const defaultHtml = await readFile(path.join(siteDir, "public/index.html"), "utf8");
+  const configured = await readFile(path.join(localSiteDir, "public/index.html"), "utf8");
+
+  assert.match(defaultHtml, /class="footer-right"/);
+  assert.match(configured, /<span class="title-author">Test Author<\/span>\s+<span class="title-site"> \/\/ /);
+  assert.doesNotMatch(configured, /class="footer-right"/);
+});
+
 test("compiles every Catppuccin palette", async () => {
   const expectedBackgrounds = {
     frappe: "#303446",
