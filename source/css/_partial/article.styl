@@ -142,9 +142,12 @@ article
     underline(10px, $color-link)
 
 @media (min-width: 480px)
+  .article-reading-time,
   .article-tag,
   .article-category
     display: inline
 
     &:before
-      content: "|"
+      content: "•"
+      // The body font draws the bullet as a square
+      font-family: sans-serif

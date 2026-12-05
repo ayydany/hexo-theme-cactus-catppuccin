@@ -164,7 +164,16 @@ test("places the post sidebar on the configured side", async () => {
   );
 
   assert.match(rightPost, /<div id="header-post">/);
-  assert.match(leftPost, /<div id="header-post" class="sidebar-left">/);
+  assert.match(leftPost, /<div id="header-post" data-closed class="sidebar-left">/);
+});
+
+test("shows the reading time in the post header", async () => {
+  const post = await readFile(
+    path.join(siteDir, "public/2026/01/01/example/index.html"),
+    "utf8"
+  );
+
+  assert.match(post, /<div class="article-reading-time">\s+1 min read\s+<\/div>/);
 });
 
 test("compiles every Catppuccin palette", async () => {

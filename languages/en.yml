@@ -25,6 +25,7 @@ index:
   most_recent: Most recent
 
 post:
+  reading_time: "%s min read"
   desktop:
     previous: Previous post
     next: Next post

@@ -65,13 +65,12 @@
 
   #menu
     display: none
-    margin-right: 2rem
 
   #nav
     color: $color-accent-1
     letter-spacing: .01em
     font-family: "JetBrains Mono", monospace !important
-    font-weight: 200
+    font-weight: 400
     font-style: normal
     font-size: .8rem
 
@@ -79,13 +78,14 @@
       line-height: 15px
 
       a
-        margin-right: 15px
+        margin-right: 10px
         color: $color-accent-1
 
       a:hover
         underline(5px, $color-accent-1)
 
       li
+        margin-right: 2px
         border-right: 1px dotted $color-accent-1
 
       li:last-child
@@ -219,10 +219,6 @@
     margin-right: 15px
     margin-left: 0
 
-  #menu
-    margin-right: 0
-    margin-left: 2rem
-
   #actions
     float: left
     margin-right: 0
@@ -240,7 +236,16 @@
     padding-left: 2rem
     text-align: left
     // Wrap long entries in the page margin so they don't cover the article
-    max-width: unquote('min(20em, max(12rem, calc((100vw - %s) / 2 - 1rem)))' % $page-width)
+    max-width: unquote('min(20em, max(12rem, calc((100vw - %s) / 2 + 1rem)))' % $page-width)
+
+    // Drop the default list indent so headings line up with the menu icons
+    ol
+      margin: 0
+      padding-left: 0
+
+    // Keep a small indent for sub-headings
+    .toc-level-2 ol
+      padding-left: .8rem
 
 @media screen and (min-width: 1199px)
   #header-post.sidebar-left
