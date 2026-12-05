@@ -164,7 +164,7 @@ test("places the post sidebar on the configured side", async () => {
   );
 
   assert.match(rightPost, /<div id="header-post">/);
-  assert.match(leftPost, /<div id="header-post" class="sidebar-left">/);
+  assert.match(leftPost, /<div id="header-post" data-closed class="sidebar-left">/);
 });
 
 test("shows the reading time in the post header", async () => {

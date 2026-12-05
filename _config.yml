@@ -69,10 +69,12 @@ archive:
 #   - show_reading_time: show the estimated minutes to read in the post header.
 #   - sidebar_position: side of the screen for the desktop and tablet post menu
 #     and table of contents, 'right' or 'left'.
+#   - sidebar_open: open the post menu by default on screens 1440px and wider.
 post:
   show_updated: false
   show_reading_time: true
   sidebar_position: right
+  sidebar_open: true
 
 # Customize the copyright years
 # Note: if start_year/end_year not provided, will use current year.

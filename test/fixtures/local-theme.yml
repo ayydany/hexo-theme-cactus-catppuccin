@@ -3,3 +3,4 @@ cdn:
 
 post:
   sidebar_position: left
+  sidebar_open: false
