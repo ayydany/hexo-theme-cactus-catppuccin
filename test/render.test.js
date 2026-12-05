@@ -185,6 +185,15 @@ test("applies the header order and footer menu options", async () => {
   assert.doesNotMatch(configured, /class="footer-right"/);
 });
 
+test("can hide the logo and the profile picture", async () => {
+  const home = await readFile(path.join(localSiteDir, "public/index.html"), "utf8");
+  const profile = await readFile(path.join(localSiteDir, "public/about/index.html"), "utf8");
+
+  assert.doesNotMatch(home, /id="logo"/);
+  assert.match(profile, /class="profile-page"/);
+  assert.doesNotMatch(profile, /class="profile-avatar"/);
+});
+
 test("compiles every Catppuccin palette", async () => {
   const expectedBackgrounds = {
     frappe: "#303446",

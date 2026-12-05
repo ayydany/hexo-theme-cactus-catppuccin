@@ -74,6 +74,10 @@ function buildProfileViewModel(options) {
     avatarUrl = options.urlFor(avatarUrl);
   }
 
+  if (avatar.enabled === false) {
+    avatarUrl = undefined;
+  }
+
   return {
     avatarAlt: avatar.alt || name,
     avatarUrl: avatarUrl,

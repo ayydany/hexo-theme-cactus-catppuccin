@@ -169,6 +169,7 @@ profile_page:
   location: # optional location label
   intro: # rendered as Markdown above custom page content
   avatar:
+    enabled: true # set to false to hide the picture
     url: /images/avatar.jpg
     gravatar: false
     alt: # custom alternative text for the avatar image

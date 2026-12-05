@@ -10,3 +10,10 @@ header:
 
 footer:
   show_nav: false
+
+logo:
+  enabled: false
+
+profile_page:
+  avatar:
+    enabled: false
