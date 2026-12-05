@@ -47,15 +47,16 @@
       line-height: 15px
 
       a
-        margin-right: 15px
+        margin-right: 10px
         color: $color-accent-1
 
       a:hover
         underline(5px, $color-accent-1)
 
+      // The whitespace between inline items makes up the rest of the gap
       li
         display: inline-block
-        margin-right: 15px
+        margin-right: 2px
         border-right: 1px dotted
         border-color: $color-accent-1
         vertical-align: middle
@@ -106,9 +107,10 @@ if $logo-grayout
       a:hover
         background: none
 
+      // Flex items have no whitespace between them
       li
         display: inline-block
-        margin-right: 15px
+        margin-right: 10px
         padding-top: 0
         border-right: 1px dotted
         border-color: $color-accent-1
