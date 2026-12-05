@@ -1,0 +1,9 @@
+<% if (theme.post && theme.post.show_reading_time) { %>
+  <%
+    // Highlighted code blocks carry a line number gutter that is not text
+    const text = strip_html(page.content.replace(/<td class="gutter">[\s\S]*?<\/td>/g, ' '));
+    const words = text.split(/\s+/).filter(Boolean).length;
+    const minutes = Math.max(1, Math.ceil(words / 200));
+  %>
+    <div class="article-reading-time"><%= __('post.reading_time', minutes) %></div>
+<% } %>

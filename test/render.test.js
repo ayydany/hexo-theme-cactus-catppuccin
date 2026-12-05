@@ -167,6 +167,15 @@ test("places the post sidebar on the configured side", async () => {
   assert.match(leftPost, /<div id="header-post" class="sidebar-left">/);
 });
 
+test("shows the reading time in the post header", async () => {
+  const post = await readFile(
+    path.join(siteDir, "public/2026/01/01/example/index.html"),
+    "utf8"
+  );
+
+  assert.match(post, /<div class="article-reading-time">1 min read<\/div>/);
+});
+
 test("compiles every Catppuccin palette", async () => {
   const expectedBackgrounds = {
     frappe: "#303446",

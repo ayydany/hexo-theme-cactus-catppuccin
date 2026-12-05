@@ -66,10 +66,12 @@ archive:
 # Customize the article view.
 # Options:
 #   - show_updated: show the last modification date.
+#   - show_reading_time: show the estimated minutes to read in the post header.
 #   - sidebar_position: side of the screen for the desktop and tablet post menu
 #     and table of contents, 'right' or 'left'.
 post:
   show_updated: false
+  show_reading_time: true
   sidebar_position: right
 
 # Customize the copyright years
