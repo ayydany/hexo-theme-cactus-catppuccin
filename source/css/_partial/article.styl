@@ -24,18 +24,24 @@ article
       display: inline
 
   .content
+    // Block flow lets adjacent margins collapse; the flex column inherited
+    // from the global .content rule doubles the gap between paragraphs
+    display: block
+
     h2
       padding-left: 1rem
+      text-indent: -1rem
 
+      // Inline, so the marker shares the heading text's baseline
       &:before
-        position: absolute
-        top: 0
-        left: 0
+        display: inline-block
+        width: 1rem
         color: $color-accent-1
         content: "#"
+        text-indent: 0
         font-weight: bold
         font-size: 1.2rem
-        line-height: inherit
+        line-height: 1
 
     img
     video
