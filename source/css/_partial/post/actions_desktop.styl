@@ -240,7 +240,16 @@
     padding-left: 2rem
     text-align: left
     // Wrap long entries in the page margin so they don't cover the article
-    max-width: unquote('min(20em, max(12rem, calc((100vw - %s) / 2 - 1rem)))' % $page-width)
+    max-width: unquote('min(20em, max(12rem, calc((100vw - %s) / 2 + 1rem)))' % $page-width)
+
+    // Drop the default list indent so headings line up with the menu icons
+    ol
+      margin: 0
+      padding-left: 0
+
+    // Keep a small indent for sub-headings
+    .toc-level-2 ol
+      padding-left: .8rem
 
 @media screen and (min-width: 1199px)
   #header-post.sidebar-left
