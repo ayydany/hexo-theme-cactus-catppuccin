@@ -153,6 +153,20 @@ test("keeps browser behavior in external assets", async () => {
   assert.match(searchScript, /MutationObserver/);
 });
 
+test("places the post sidebar on the configured side", async () => {
+  const rightPost = await readFile(
+    path.join(siteDir, "public/2026/01/01/example/index.html"),
+    "utf8"
+  );
+  const leftPost = await readFile(
+    path.join(localSiteDir, "public/2026/01/01/example/index.html"),
+    "utf8"
+  );
+
+  assert.match(rightPost, /<div id="header-post">/);
+  assert.match(leftPost, /<div id="header-post" class="sidebar-left">/);
+});
+
 test("compiles every Catppuccin palette", async () => {
   const expectedBackgrounds = {
     frappe: "#303446",

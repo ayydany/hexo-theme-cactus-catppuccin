@@ -66,8 +66,11 @@ archive:
 # Customize the article view.
 # Options:
 #   - show_updated: show the last modification date.
+#   - sidebar_position: side of the screen for the desktop and tablet post menu
+#     and table of contents, 'right' or 'left'.
 post:
   show_updated: false
+  sidebar_position: right
 
 # Customize the copyright years
 # Note: if start_year/end_year not provided, will use current year.
