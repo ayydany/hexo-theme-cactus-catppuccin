@@ -173,7 +173,7 @@ test("shows the reading time in the post header", async () => {
     "utf8"
   );
 
-  assert.match(post, /<div class="article-reading-time">1 min read<\/div>/);
+  assert.match(post, /<div class="article-reading-time">\s+1 min read\s+<\/div>/);
 });
 
 test("compiles every Catppuccin palette", async () => {
