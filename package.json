@@ -1,6 +1,7 @@
 {
   "name": "hexo-theme-cactus-catppuccin",
   "version": "3.0.0",
+  "packageManager": "pnpm@12.24.0",
   "description": "A responsive, clean and simple theme for Hexo.",
   "files": [
     "_config.yml",
