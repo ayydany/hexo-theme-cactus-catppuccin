@@ -24,6 +24,13 @@ index:
   topics: Topics
   most_recent: Most recent
 
+projects:
+  source: "%s on GitHub"
+  stars: stars
+  forks: forks
+  archived: Archived
+  updated: "Updated %s"
+
 post:
   reading_time: "%s min read"
   desktop:

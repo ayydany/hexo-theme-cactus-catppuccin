@@ -1,0 +1,34 @@
+<ul class="project-cards">
+  <% projects.forEach(function(project) { %>
+    <% const repo = project.repo; %>
+    <li class="project-card">
+      <div class="project-heading">
+        <h3 class="project-name"><a href="<%= project.url %>"><%= project.name %></a></h3>
+        <% if (project.sourceUrl) { %>
+          <% const sourceLabel = __('projects.source', project.name); %>
+          <a class="icon project-source" target="_blank" rel="noopener" href="<%= project.sourceUrl %>" aria-label="<%= sourceLabel %>" title="<%= sourceLabel %>"><i class="fa-brands fa-github" aria-hidden="true"></i></a>
+        <% } %>
+      </div>
+      <div class="project-desc"><%- markdown(project.desc) %></div>
+      <div class="project-meta">
+        <% if (repo) { %>
+          <% if (repo.language) { %>
+            <span><i class="project-language"<% if (repo.languageColor) { %> style="background-color: <%= repo.languageColor %>"<% } %> aria-hidden="true"></i><%= repo.language %></span>
+          <% } %>
+          <% if (repo.stars) { %>
+            <span title="<%= __('projects.stars') %>"><i class="fa-solid fa-star" aria-hidden="true"></i><%= repo.stars %><span class="project-label"> <%= __('projects.stars') %></span></span>
+          <% } %>
+          <% if (repo.forks) { %>
+            <span title="<%= __('projects.forks') %>"><i class="fa-solid fa-code-fork" aria-hidden="true"></i><%= repo.forks %><span class="project-label"> <%= __('projects.forks') %></span></span>
+          <% } %>
+          <% if (repo.license) { %>
+            <span><%= repo.license %></span>
+          <% } %>
+          <span><%= repo.archived ? __('projects.archived') : __('projects.updated', date(repo.pushedAt, 'MMM YYYY')) %></span>
+        <% } else if (project.host) { %>
+          <span><%= project.host %></span>
+        <% } %>
+      </div>
+    </li>
+  <% }) %>
+</ul>
