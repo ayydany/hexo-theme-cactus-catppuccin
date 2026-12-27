@@ -33,7 +33,30 @@ async function generateSite(themeConfig) {
   return directory;
 }
 
+const requestedRepos = [];
+const realFetch = globalThis.fetch;
+
+// Hexo runs theme scripts in this process, so this keeps the tests offline
+function fakeGitHub(url) {
+  const name = url.replace("https://api.github.com/repos/", "");
+  requestedRepos.push(name);
+  if (name === "owner/missing") {
+    return Promise.resolve(new Response("{}", { status: 404 }));
+  }
+  return Promise.resolve(Response.json({
+    archived: name === "owner/archived",
+    forks_count: 0,
+    html_url: `https://github.com/${name}`,
+    language: name === "owner/private" ? "SecretLang" : "TypeScript",
+    license: { spdx_id: "MIT" },
+    private: name === "owner/private",
+    pushed_at: "2026-03-10T12:00:00Z",
+    stargazers_count: 4
+  }));
+}
+
 before(async () => {
+  globalThis.fetch = fakeGitHub;
   siteDir = await generateSite();
   localSiteDir = await generateSite(localThemeConfig);
   for (const flavor of ["frappe", "latte", "macchiato", "mocha"]) {
@@ -44,6 +67,7 @@ before(async () => {
 });
 
 after(async () => {
+  globalThis.fetch = realFetch;
   await rm(siteDir, { force: true, recursive: true });
   await rm(localSiteDir, { force: true, recursive: true });
   await Promise.all(
@@ -209,4 +233,61 @@ test("compiles every Catppuccin palette", async () => {
     );
     assert.match(styles, new RegExp(`background-color: ${background}`));
   }
+});
+
+function projectCard(html, name) {
+  const cards = html.split('<li class="project-card">').slice(1).map((card) => card.split("</li>")[0]);
+  return cards.find((card) => card.includes(`>${name}</a></h3>`));
+}
+
+test("renders project cards with public GitHub details", async () => {
+  const html = await readFile(path.join(siteDir, "public/projects/index.html"), "utf8");
+  const card = projectCard(html, "Public App");
+
+  assert.match(card, /href="https:\/\/app\.example\.com\/"/);
+  assert.match(card, /href="https:\/\/github\.com\/owner\/public"[^>]*aria-label="Public App on GitHub"/);
+  assert.match(card, /TypeScript/);
+  assert.match(card, /fa-star/);
+  assert.doesNotMatch(card, /fa-code-fork/);
+  assert.match(card, /MIT/);
+  assert.match(card, /Updated Mar 2026/);
+  assert.ok(requestedRepos.includes("owner/public"));
+});
+
+test("shows smaller cards with summaries on the homepage", async () => {
+  const home = await readFile(path.join(siteDir, "public/index.html"), "utf8");
+  const page = await readFile(path.join(siteDir, "public/projects/index.html"), "utf8");
+  const card = projectCard(home, "Public App");
+
+  assert.match(home, /class="project-cards compact"/);
+  assert.doesNotMatch(page, /class="project-cards compact"/);
+  assert.match(card, /A short summary\./);
+  assert.match(card, /TypeScript/);
+  assert.doesNotMatch(card, /A public app\.|MIT|Updated/);
+  assert.match(projectCard(page, "Public App"), /A public app\./);
+  assert.match(projectCard(home, "Plain App"), /No repository\./);
+});
+
+test("falls back to the host without public GitHub details", async () => {
+  const html = await readFile(path.join(siteDir, "public/index.html"), "utf8");
+
+  for (const name of ["Private App", "Missing App", "Plain App"]) {
+    const card = projectCard(html, name);
+    assert.match(card, /<span>[a-z]+\.example\.com<\/span>/);
+    assert.doesNotMatch(card, /github\.com|SecretLang|Updated/);
+  }
+});
+
+test("groups every project by category on the projects page", async () => {
+  const home = await readFile(path.join(siteDir, "public/index.html"), "utf8");
+  const page = await readFile(path.join(siteDir, "public/projects/index.html"), "utf8");
+
+  assert.match(page, /Projects page intro/);
+  assert.deepEqual(
+    [...page.matchAll(/<h2>([^<]+)<\/h2>/g)].map((match) => match[1]),
+    ["Web Apps", "Tools &amp; More"]
+  );
+  assert.equal(projectCard(home, "Old Tool"), undefined);
+  assert.match(projectCard(page, "Old Tool"), /Archived/);
+  assert.doesNotMatch(projectCard(page, "Old Tool"), /project-source/);
 });

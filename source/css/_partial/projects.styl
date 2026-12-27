@@ -1,0 +1,121 @@
+.project-cards
+  display: grid
+  grid-template-columns: repeat(auto-fill, minmax(unquote("min(100%, 18rem)"), 1fr))
+  gap: 1rem
+  margin: 1rem 0
+  padding: 0
+  list-style: none
+
+.project-card
+  position: relative
+  display: flex
+  flex-direction: column
+  margin: 0
+  padding: 1rem 1.1rem
+  border-radius: 8px
+  background-color: lighten($color-background, 4%)
+  transition: background-color .2s ease
+
+  &:hover
+    background-color: lighten($color-background, 8%)
+
+  .project-heading
+    display: flex
+    align-items: baseline
+    justify-content: space-between
+    gap: .75rem
+
+  .project-name
+    margin: 0
+    color: $color-accent-1
+    text-decoration: none
+    font-size: 1rem
+
+    a
+      outline: none
+
+      // Makes the whole card open the project
+      &:after
+        position: absolute
+        top: 0
+        right: 0
+        bottom: 0
+        left: 0
+        border-radius: 8px
+        content: ""
+
+      // Only for keyboard focus, so a click leaves no border behind
+      &:focus-visible:after
+        outline: 2px solid $color-link
+        outline-offset: 2px
+
+  // Links that sit above the card's own link
+  .project-source,
+  .project-desc a
+    position: relative
+    z-index: 1
+
+  .project-source
+    color: $color-meta
+
+  .project-desc
+    margin: .4rem 0 .9rem
+    font-size: .875rem
+    line-height: 1.6
+
+    p
+      margin: 0
+      text-align: left
+
+      hyphens(manual)
+
+  .project-meta
+    display: flex
+    flex-wrap: wrap
+    gap: .1rem .65rem
+    margin-top: auto
+    color: $color-meta
+    font-size: .75rem
+
+    i
+      margin-right: .35rem
+
+  .project-language
+    display: inline-block
+    width: .6rem
+    height: .6rem
+    border-radius: 50%
+    background-color: $color-meta
+
+  // Read by screen readers only
+  .project-label
+    position: absolute
+    overflow: hidden
+    width: 1px
+    height: 1px
+    white-space: nowrap
+    clip-path: inset(50%)
+
+// Smaller cards for the homepage
+.project-cards.compact
+  grid-template-columns: repeat(auto-fill, minmax(unquote("min(100%, 13rem)"), 1fr))
+  gap: .75rem
+
+  .project-card
+    padding: .7rem .85rem
+
+  .project-name
+    font-size: .9rem
+
+  // Keeps titles level with cards that have no icon
+  .project-source
+    font-size: .9rem
+    line-height: 1
+
+  .project-desc
+    margin: .25rem 0 .6rem
+    font-size: .8rem
+    line-height: 1.5
+
+  .project-meta
+    font-size: .7rem
