@@ -39,7 +39,7 @@
             <% if (group.category) { %>
               <h2><%= group.category %></h2>
             <% } %>
-            <%- partial('_partial/project_cards', { projects: group.projects }) %>
+            <%- partial('_partial/project_cards', { projects: group.projects, compact: false }) %>
           <% }) %>
         <% } else { %>
           <%- page.content %>

@@ -20,6 +20,7 @@ function buildProjects({ data, getRepo }) {
       repo,
       // Skip the source link when the title already goes to the repository
       sourceUrl: repo && repo.url.toLowerCase() !== url.toLowerCase().replace(/\/$/, "") ? repo.url : "",
+      summary: project.summary || project.desc || "",
       url
     };
   });

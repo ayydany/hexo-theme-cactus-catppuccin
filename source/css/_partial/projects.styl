@@ -93,3 +93,27 @@
     height: 1px
     white-space: nowrap
     clip-path: inset(50%)
+
+// Smaller cards for the homepage
+.project-cards.compact
+  grid-template-columns: repeat(auto-fill, minmax(unquote("min(100%, 13rem)"), 1fr))
+  gap: .75rem
+
+  .project-card
+    padding: .7rem .85rem
+
+  .project-name
+    font-size: .9rem
+
+  // Keeps titles level with cards that have no icon
+  .project-source
+    font-size: .9rem
+    line-height: 1
+
+  .project-desc
+    margin: .25rem 0 .6rem
+    font-size: .8rem
+    line-height: 1.5
+
+  .project-meta
+    font-size: .7rem

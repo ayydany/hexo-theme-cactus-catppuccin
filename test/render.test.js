@@ -241,7 +241,7 @@ function projectCard(html, name) {
 }
 
 test("renders project cards with public GitHub details", async () => {
-  const html = await readFile(path.join(siteDir, "public/index.html"), "utf8");
+  const html = await readFile(path.join(siteDir, "public/projects/index.html"), "utf8");
   const card = projectCard(html, "Public App");
 
   assert.match(card, /href="https:\/\/app\.example\.com\/"/);
@@ -252,6 +252,20 @@ test("renders project cards with public GitHub details", async () => {
   assert.match(card, /MIT/);
   assert.match(card, /Updated Mar 2026/);
   assert.ok(requestedRepos.includes("owner/public"));
+});
+
+test("shows smaller cards with summaries on the homepage", async () => {
+  const home = await readFile(path.join(siteDir, "public/index.html"), "utf8");
+  const page = await readFile(path.join(siteDir, "public/projects/index.html"), "utf8");
+  const card = projectCard(home, "Public App");
+
+  assert.match(home, /class="project-cards compact"/);
+  assert.doesNotMatch(page, /class="project-cards compact"/);
+  assert.match(card, /A short summary\./);
+  assert.match(card, /TypeScript/);
+  assert.doesNotMatch(card, /A public app\.|MIT|Updated/);
+  assert.match(projectCard(page, "Public App"), /A public app\./);
+  assert.match(projectCard(home, "Plain App"), /No repository\./);
 });
 
 test("falls back to the host without public GitHub details", async () => {

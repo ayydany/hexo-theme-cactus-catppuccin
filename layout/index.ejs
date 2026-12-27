@@ -63,6 +63,6 @@
 <% if (site.data.projects) { %>
 <section id="projects">
   <span class="h1"><a href="<%- url_for(theme.projects_url) %>"><%= __('index.projects') %></a></span>
-  <%- partial('_partial/project_cards', { projects: home_projects() }) %>
+  <%- partial('_partial/project_cards', { projects: home_projects(), compact: true }) %>
 </section>
 <% } %>

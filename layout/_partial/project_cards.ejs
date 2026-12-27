@@ -1,4 +1,4 @@
-<ul class="project-cards">
+<ul class="project-cards<%= compact ? ' compact' : '' %>">
   <% projects.forEach(function(project) { %>
     <% const repo = project.repo; %>
     <li class="project-card">
@@ -9,7 +9,7 @@
           <a class="icon project-source" target="_blank" rel="noopener" href="<%= project.sourceUrl %>" aria-label="<%= sourceLabel %>" title="<%= sourceLabel %>"><i class="fa-brands fa-github" aria-hidden="true"></i></a>
         <% } %>
       </div>
-      <div class="project-desc"><%- markdown(project.desc) %></div>
+      <div class="project-desc"><%- markdown(compact ? project.summary : project.desc) %></div>
       <div class="project-meta">
         <% if (repo) { %>
           <% if (repo.language) { %>
@@ -21,10 +21,14 @@
           <% if (repo.forks) { %>
             <span title="<%= __('projects.forks') %>"><i class="fa-solid fa-code-fork" aria-hidden="true"></i><%= repo.forks %><span class="project-label"> <%= __('projects.forks') %></span></span>
           <% } %>
-          <% if (repo.license) { %>
+          <% if (repo.license && !compact) { %>
             <span><%= repo.license %></span>
           <% } %>
-          <span><%= repo.archived ? __('projects.archived') : __('projects.updated', date(repo.pushedAt, 'MMM YYYY')) %></span>
+          <% if (repo.archived) { %>
+            <span><%= __('projects.archived') %></span>
+          <% } else if (!compact) { %>
+            <span><%= __('projects.updated', date(repo.pushedAt, 'MMM YYYY')) %></span>
+          <% } %>
         <% } else if (project.host) { %>
           <span><%= project.host %></span>
         <% } %>

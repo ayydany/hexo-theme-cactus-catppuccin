@@ -49,13 +49,14 @@ title_prefix: ayydany  # Your custom tab prefix
 
 ### 4. Project Cards
 
-Projects listed in `source/_data/projects.json` show as cards on the homepage. To list them on their own page too, grouped by category, give that page `type: projects` in its front matter.
+Projects listed in `source/_data/projects.json` show as small cards on the homepage. To list them on their own page too, grouped by category, give that page `type: projects` in its front matter.
 
 ```json
 [
   {
     "name": "My Project",
     "url": "https://project.example.com/",
+    "summary": "What it does, in a few words.",
     "desc": "What it does, in a sentence or two.",
     "category": "Web Apps",
     "repo": "owner/repo",
@@ -64,7 +65,8 @@ Projects listed in `source/_data/projects.json` show as cards on the homepage. T
 ]
 ```
 
-- `repo` is optional. The card then shows the language, stars, forks, licence and last update of a public GitHub repository. Private repositories are never shown.
+- `summary` is the shorter text for the homepage. Without it, the homepage shows `desc`.
+- `repo` is optional. The card then shows the language, stars, forks, licence and last update of a public GitHub repository. The homepage leaves out the licence and last update. Private repositories are never shown.
 - `home: false` keeps a project off the homepage.
 - The details are fetched when the site is generated. If GitHub can't be reached, the card shows without them. Set `GITHUB_TOKEN` in CI, where GitHub's limit for anonymous requests is easy to hit.
 

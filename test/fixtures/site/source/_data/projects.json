@@ -2,6 +2,7 @@
   {
     "name": "Public App",
     "url": "https://app.example.com/",
+    "summary": "A short summary.",
     "desc": "A public app.",
     "category": "Web Apps",
     "repo": "owner/public"
