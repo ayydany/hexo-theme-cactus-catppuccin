@@ -19,10 +19,6 @@
   &:hover
     background-color: lighten($color-background, 8%)
 
-  &:focus-within
-    outline: 2px solid $color-link
-    outline-offset: 2px
-
   .project-heading
     display: flex
     align-items: baseline
@@ -45,7 +41,13 @@
         right: 0
         bottom: 0
         left: 0
+        border-radius: 8px
         content: ""
+
+      // Only for keyboard focus, so a click leaves no border behind
+      &:focus-visible:after
+        outline: 2px solid $color-link
+        outline-offset: 2px
 
   // Links that sit above the card's own link
   .project-source,
