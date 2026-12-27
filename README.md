@@ -1,7 +1,5 @@
 # Cactus Catppuccin 🌿
 
-<a href="https://www.buymeacoffee.com/ayydany"><img src="https://cdn.buymeacoffee.com/buttons/v2/default-yellow.png" alt="Buy Me a Coffee" width="217" height="60"></a>
-
 A responsive, clean, and minimalist [Hexo](https://hexo.io) theme. This is a standalone project inspired by the original [Cactus](https://github.com/probberechts/hexo-theme-cactus) theme, now fully infused with the [Catppuccin Mocha](https://github.com/catppuccin/catppuccin) palette.
 
 ✨ **[View the Live Demo](https://ayydany.com)**
@@ -60,3 +58,7 @@ Since this is based on the excellent work by the Cactus team, most core features
 ## License
 
 MIT © [Daniel Carmo](https://ayydany.com)
+
+If this helped you out, a coffee is always appreciated 😄
+
+<a href="https://www.buymeacoffee.com/ayydany"><img src="https://cdn.buymeacoffee.com/buttons/v2/default-yellow.png" alt="Buy Me a Coffee" width="217" height="60"></a>
