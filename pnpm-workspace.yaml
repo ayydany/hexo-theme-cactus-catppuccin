@@ -1,3 +1,14 @@
 allowBuilds:
   es5-ext: false
   hexo-util: true
+# Patched versions for the old lint and build tools, which no longer get updates.
+overrides:
+  braces@<3.0.3: ^3.0.3
+  domutils@<4.1.0: ^4.1.0
+  lodash@<4.18.1: ^4.18.1
+  micromatch@<4.0.8: ^4.0.8
+  minimatch@<3.1.4: ^3.1.4
+  mout@<1.2.4: ^1.2.4
+  parse5@<8.1.1: ^8.1.1
+  semver@<5.7.3: ^5.7.3
+  yargs-parser@<5.0.1: ^5.0.1
